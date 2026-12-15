@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-eu-europa-eur-lex-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiEuEuropaEurLex",
+  "ontologySha256": "aa4a8ea56863ee267b84d0f901b87b7203882924b5effa84b6641605608b721e",
+  "ontologyMetadataSha256": "047fe4bd54364841f9706e7c16aa513b7175a14af4238ca39fc1a1d8baec5082",
+  "sdkTreeSha256": "f064bf3a45addbd56e4344f6b646a8fe8010e057b70d9e7f3959eff6c00521bd",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "8223e5151b44d36fc7fcfbdc267aad7764401b3a068b36148837fe237aabb4ce"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "cfd6a300008c7c9b845d88248998efa77cffa3a4fe3f8a71634c6d468b3e2e37"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "e7354c5867cb7262812dfa3952b4abf369d3e30a7e9c6b4309ca5ab6b8ec375a"
+    },
+    {
+      "path": "sdk/ontology/actions/flagKnownGap.ts",
+      "sha256": "27f96b3b4608e58ba282f0205af8683c434e11c3fb1e5f8fba4480988ae63a28"
+    },
+    {
+      "path": "sdk/ontology/actions/promoteDirectiveText.ts",
+      "sha256": "79504e7afd787b58226ffa580cf1bf39e89aba7bc76553dfb81fdc70c8187a17"
+    },
+    {
+      "path": "sdk/ontology/actions/rebuildRelationIndex.ts",
+      "sha256": "1a98ce7c070e1b062e7d136b8a51e7214032c71f8e9e9069c287df5da527bb00"
+    },
+    {
+      "path": "sdk/ontology/actions/refreshSparqlBatch.ts",
+      "sha256": "65b179b6bbf84e8aed990500f13c6721185fc1ac9720d1e32f2548f5bd476d3a"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyInstrumentCustody.ts",
+      "sha256": "47ed9f7474be8b84bd241ad76e462a8c0afa7c5f82fc28ae59cd3ecb00bb51b1"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "31ed30e8b6038c6723b37b3d8cdba7d967f6ce55a0eda6908c6f6f3d715358b2"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c61f69f9e25415b1235bd9f586aee790437e7e8df285348866db7b55145560b3"
+    },
+    {
+      "path": "sdk/ontology/objects/DirectiveFullText.ts",
+      "sha256": "913755bdb793aeb51ef5dd1658a7df5aa0d3254044e486a13c1410c52ca977ce"
+    },
+    {
+      "path": "sdk/ontology/objects/IndexEntry.ts",
+      "sha256": "9116a29dd21f07c738810a25621eb2d6024506d1826ebb7777665589b39948c7"
+    },
+    {
+      "path": "sdk/ontology/objects/LegalInstrument.ts",
+      "sha256": "e967a3986b1bd086321e2d18c2f832cd9407c1da1bbd7af4fd1b14a491b27df4"
+    },
+    {
+      "path": "sdk/ontology/objects/LegalRelation.ts",
+      "sha256": "d13a64be2590548788c259f5000f40ec61a1c87ac1dc3d25611895267c5fee70"
+    },
+    {
+      "path": "sdk/ontology/objects/SourceCatalogEntry.ts",
+      "sha256": "a0fc4b22442e038f530616cc814b9bfa69899af53458193de20b2f0990852bbe"
+    },
+    {
+      "path": "sdk/ontology/objects/SparqlQueryBatch.ts",
+      "sha256": "ac11c4b77425944cad7abe286e5c0c32bec0e08f3e082584852dd1bb31377043"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

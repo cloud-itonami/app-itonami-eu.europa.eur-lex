@@ -1,0 +1,238 @@
+import type { PropertyDef as $PropertyDef } from '@osdk/client';
+import { $osdkMetadata } from '../../OntologyMetadata.js';
+import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { SparqlQueryBatch } from './SparqlQueryBatch.js';
+import type {
+  PropertyKeys as $PropertyKeys,
+  ObjectTypeDefinition as $ObjectTypeDefinition,
+  ObjectMetadata as $ObjectMetadata,
+} from '@osdk/client';
+import type {
+  ObjectSet as $ObjectSet,
+  Osdk as $Osdk,
+  OsdkObject as $OsdkObject,
+  PropertyValueWireToClient as $PropType,
+  SingleLinkAccessor as $SingleLinkAccessor,
+} from '@osdk/client';
+
+export namespace SourceCatalogEntry {
+  export type PropertyKeys =
+    | 'createdAt'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'filePath'
+    | 'fileSizeBytes'
+    | 'governanceStatus'
+    | 'lastVerified'
+    | 'sha256'
+    | 'storageTier'
+    | 'updatedAt'
+    | 'validationDigest';
+
+  export interface Links {
+    readonly catalogedBatches: SparqlQueryBatch.ObjectSet;
+  }
+
+  export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EgressPermitted'
+     */
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FilePath'
+     */
+    readonly filePath: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'FileSizeBytes'
+     */
+    readonly fileSizeBytes: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastVerified'
+     */
+    readonly lastVerified: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Sha256'
+     */
+    readonly sha256: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageTier'
+     */
+    readonly storageTier: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
+  }
+  export type StrictProps = Props;
+
+  export interface ObjectSet extends $ObjectSet<SourceCatalogEntry, SourceCatalogEntry.ObjectSet> {}
+
+  export type OsdkInstance<
+    OPTIONS extends never | '$rid' = never,
+    K extends keyof SourceCatalogEntry.Props = keyof SourceCatalogEntry.Props,
+  > = $Osdk.Instance<SourceCatalogEntry, OPTIONS, K>;
+
+  /** @deprecated use OsdkInstance */
+  export type OsdkObject<
+    OPTIONS extends never | '$rid' = never,
+    K extends keyof SourceCatalogEntry.Props = keyof SourceCatalogEntry.Props,
+  > = OsdkInstance<OPTIONS, K>;
+}
+
+export interface SourceCatalogEntry extends $ObjectTypeDefinition {
+  osdkMetadata: typeof $osdkMetadata;
+  type: 'object';
+  apiName: 'SourceCatalogEntry';
+  primaryKeyApiName: 'filePath';
+  primaryKeyType: 'string';
+  __DefinitionMetadata?: {
+    objectSet: SourceCatalogEntry.ObjectSet;
+    props: SourceCatalogEntry.Props;
+    linksType: SourceCatalogEntry.Links;
+    strictProps: SourceCatalogEntry.StrictProps;
+    requiredProps: 'filePath';
+    apiName: 'SourceCatalogEntry';
+    description: 'A custody record for a single file in the dataset, tracking its SHA-256 hash and storage tier (git-annex B2 vs git main).';
+    displayName: 'Source Catalog Entry';
+    icon: {
+      type: 'blueprint';
+      color: '#2D72D2';
+      name: 'cube';
+    };
+    implements: [];
+    interfaceMap: {
+      DomainGovernedArtifact: {};
+    };
+    inverseInterfaceMap: {
+      DomainGovernedArtifact: {};
+    };
+    links: {
+      catalogedBatches: $ObjectMetadata.Link<SparqlQueryBatch, true>;
+    };
+    pluralDisplayName: '';
+    primaryKeyApiName: 'filePath';
+    primaryKeyType: 'string';
+    properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EgressPermitted'
+       */
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FilePath'
+       */
+      filePath: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FileSizeBytes'
+       */
+      fileSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastVerified'
+       */
+      lastVerified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Sha256'
+       */
+      sha256: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageTier'
+       */
+      storageTier: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+    };
+    rid: 'ri.SourceCatalogEntry';
+    status: 'ACTIVE';
+    titleProperty: 'filePath';
+    type: 'object';
+    visibility: undefined;
+  };
+}
+
+export const SourceCatalogEntry = {
+  type: 'object',
+  apiName: 'SourceCatalogEntry',
+  osdkMetadata: $osdkMetadata,
+  primaryKeyApiName: 'filePath',
+  primaryKeyType: 'string',
+  internalDoNotUseMetadata: {
+    rid: 'ri.SourceCatalogEntry',
+  },
+} satisfies SourceCatalogEntry & { internalDoNotUseMetadata: { rid: string } } as SourceCatalogEntry;
