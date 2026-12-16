@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SourceCatalogEntry } from './SourceCatalogEntry.js';
+import type { LegalRelation } from './LegalRelation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,40 @@ import type {
 
 export namespace SparqlQueryBatch {
   export type PropertyKeys =
-    | 'batchId'
+    | 'batchLabel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'endpointUrl'
+    | 'entityId'
+    | 'executedAt'
     | 'executionMode'
-    | 'filePath'
     | 'governanceStatus'
-    | 'predicateFamily'
-    | 'queryTimestamp'
+    | 'isComplete'
+    | 'ontologyVerificationState'
+    | 'queryPurpose'
+    | 'repositoryAnchorId'
     | 'resultCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly catalogEntry: $SingleLinkAccessor<SourceCatalogEntry>;
+    readonly producingBatch: $SingleLinkAccessor<LegalRelation>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'BatchLabel'
      */
-    readonly batchId: $PropType['string'];
+    readonly batchLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,15 +72,21 @@ export namespace SparqlQueryBatch {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'FilePath'
+     *   display name: 'ExecutedAt'
      */
-    readonly filePath: $PropType['string'] | undefined;
+    readonly executedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +96,27 @@ export namespace SparqlQueryBatch {
     /**
      *   property status: active
      *
-     *   display name: 'PredicateFamily'
+     *   display name: 'IsComplete'
      */
-    readonly predicateFamily: $PropType['string'] | undefined;
+    readonly isComplete: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QueryTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly queryTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'QueryPurpose'
+     */
+    readonly queryPurpose: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +156,16 @@ export interface SparqlQueryBatch extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SparqlQueryBatch';
-  primaryKeyApiName: 'batchId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SparqlQueryBatch.ObjectSet;
     props: SparqlQueryBatch.Props;
     linksType: SparqlQueryBatch.Links;
     strictProps: SparqlQueryBatch.StrictProps;
-    requiredProps: 'batchId';
+    requiredProps: 'entityId';
     apiName: 'SparqlQueryBatch';
-    description: 'A batch of SPARQL query results from EUR-Lex, indexed by predicate type and batch number.';
+    description: 'A batch of SPARQL queries executed against the EUR-Lex endpoint, producing metadata or relation extractions.';
     displayName: 'SPARQL Query Batch';
     icon: {
       type: 'blueprint';
@@ -146,24 +174,30 @@ export interface SparqlQueryBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      catalogEntry: $ObjectMetadata.Link<SourceCatalogEntry, false>;
+      producingBatch: $ObjectMetadata.Link<LegalRelation, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'batchId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'BatchLabel'
        */
-      batchId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      batchLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,15 +219,21 @@ export interface SparqlQueryBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FilePath'
+       *   display name: 'ExecutedAt'
        */
-      filePath: $PropertyDef<'string', 'nullable', 'single'>;
+      executedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +243,27 @@ export interface SparqlQueryBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PredicateFamily'
+       *   display name: 'IsComplete'
        */
-      predicateFamily: $PropertyDef<'string', 'nullable', 'single'>;
+      isComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QueryTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      queryTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'QueryPurpose'
+       */
+      queryPurpose: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +285,7 @@ export interface SparqlQueryBatch extends $ObjectTypeDefinition {
     };
     rid: 'ri.SparqlQueryBatch';
     status: 'ACTIVE';
-    titleProperty: 'batchId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +295,7 @@ export const SparqlQueryBatch = {
   type: 'object',
   apiName: 'SparqlQueryBatch',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'batchId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SparqlQueryBatch',

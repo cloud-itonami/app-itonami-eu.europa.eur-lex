@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { LegalInstrument } from './LegalInstrument.js';
+import type { SourceCatalogEntry } from './SourceCatalogEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +18,47 @@ import type {
 
 export namespace DirectiveFullText {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'celexNumber'
+    | 'cellarUri'
     | 'createdAt'
     | 'detectedLanguage'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'mediaType'
-    | 'metaSha256'
-    | 'textSha256'
-    | 'textSizeBytes'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'retrievedAt'
+    | 'sha256Digest'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly instrument: $SingleLinkAccessor<LegalInstrument>;
+    readonly parentInstrument: $SingleLinkAccessor<LegalInstrument>;
+    readonly sourceEntry: $SingleLinkAccessor<SourceCatalogEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CelexNumber'
      */
-    readonly celexNumber: $PropType['string'];
+    readonly celexNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CellarUri'
+     */
+    readonly cellarUri: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,6 +80,12 @@ export namespace DirectiveFullText {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,21 +104,27 @@ export namespace DirectiveFullText {
     /**
      *   property status: active
      *
-     *   display name: 'MetaSha256'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly metaSha256: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TextSha256'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly textSha256: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TextSizeBytes'
+     *   display name: 'RetrievedAt'
      */
-    readonly textSizeBytes: $PropType['integer'] | undefined;
+    readonly retrievedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Sha256Digest'
+     */
+    readonly sha256Digest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +158,16 @@ export interface DirectiveFullText extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DirectiveFullText';
-  primaryKeyApiName: 'celexNumber';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DirectiveFullText.ObjectSet;
     props: DirectiveFullText.Props;
     linksType: DirectiveFullText.Links;
     strictProps: DirectiveFullText.StrictProps;
-    requiredProps: 'celexNumber';
+    requiredProps: 'entityId';
     apiName: 'DirectiveFullText';
-    description: 'The complete text of a currently-in-force EU Directive, stored as XHTML from Cellar with language and media-type metadata.';
+    description: 'Full text content of an EU directive retrieved from Cellar, with language and media-type metadata.';
     displayName: 'Directive Full Text';
     icon: {
       type: 'blueprint';
@@ -146,24 +176,37 @@ export interface DirectiveFullText extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      instrument: $ObjectMetadata.Link<LegalInstrument, false>;
+      parentInstrument: $ObjectMetadata.Link<LegalInstrument, false>;
+      sourceEntry: $ObjectMetadata.Link<SourceCatalogEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'celexNumber';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CelexNumber'
        */
-      celexNumber: $PropertyDef<'string', 'non-nullable', 'single'>;
+      celexNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CellarUri'
+       */
+      cellarUri: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,6 +228,12 @@ export interface DirectiveFullText extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,21 +252,27 @@ export interface DirectiveFullText extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MetaSha256'
+       *   display name: 'OntologyVerificationState'
        */
-      metaSha256: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TextSha256'
+       *   display name: 'RepositoryAnchorId'
        */
-      textSha256: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TextSizeBytes'
+       *   display name: 'RetrievedAt'
        */
-      textSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      retrievedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Sha256Digest'
+       */
+      sha256Digest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +288,7 @@ export interface DirectiveFullText extends $ObjectTypeDefinition {
     };
     rid: 'ri.DirectiveFullText';
     status: 'ACTIVE';
-    titleProperty: 'celexNumber';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +298,7 @@ export const DirectiveFullText = {
   type: 'object',
   apiName: 'DirectiveFullText',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'celexNumber',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DirectiveFullText',

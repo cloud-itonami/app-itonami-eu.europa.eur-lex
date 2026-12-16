@@ -11,17 +11,41 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace rebuildRelationIndex {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    celexNumber: {
+      displayName: 'CelexNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
+    displayTitle: {
+      displayName: 'DisplayTitle';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -35,32 +59,32 @@ export namespace rebuildRelationIndex {
       nullable: false;
       type: 'string';
     };
-    predicate: {
-      displayName: 'Predicate';
+    indexFile: {
+      displayName: 'IndexFile';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    relationId: {
-      displayName: 'RelationId';
+    lastIndexedAt: {
+      displayName: 'LastIndexedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    relationLabel: {
-      displayName: 'RelationLabel';
+    relationCount: {
+      displayName: 'RelationCount';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'integer';
     };
-    sourceCelex: {
-      displayName: 'SourceCelex';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    targetCelex: {
-      displayName: 'TargetCelex';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -80,26 +104,34 @@ export namespace rebuildRelationIndex {
   };
 
   /**
-   * Rebuild the relations.edn index from all current LegalRelation records, updating cross-references.
+   * Trigger a rebuild of the relations.edn index entries from the current LegalRelation edges, updating relationCount and lastIndexedAt.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly celexNumber: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly displayTitle: ActionParam.PrimitiveType<'string'>;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly predicate: ActionParam.PrimitiveType<'string'>;
+    readonly indexFile: ActionParam.PrimitiveType<'string'>;
 
-    readonly relationId: ActionParam.PrimitiveType<'string'>;
+    readonly lastIndexedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly relationLabel: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceCelex: ActionParam.PrimitiveType<'string'>;
+    readonly relationCount?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly targetCelex?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace rebuildRelationIndex {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Rebuild the relations.edn index from all current LegalRelation records, updating cross-references.
+     * Trigger a rebuild of the relations.edn index entries from the current LegalRelation edges, updating relationCount and lastIndexedAt.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: rebuildRelationIndex.Params,
@@ -124,31 +156,35 @@ export namespace rebuildRelationIndex {
 }
 
 /**
- * Rebuild the relations.edn index from all current LegalRelation records, updating cross-references.
+ * Trigger a rebuild of the relations.edn index entries from the current LegalRelation edges, updating relationCount and lastIndexedAt.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} celexNumber
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} displayTitle
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} predicate
- * @param {ActionParam.PrimitiveType<"string">} relationId
- * @param {ActionParam.PrimitiveType<"string">} relationLabel
- * @param {ActionParam.PrimitiveType<"string">} sourceCelex
- * @param {ActionParam.PrimitiveType<"string">} [targetCelex]
+ * @param {ActionParam.PrimitiveType<"string">} indexFile
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastIndexedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [relationCount]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface rebuildRelationIndex extends ActionDefinition<rebuildRelationIndex.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'rebuildRelationIndex';
-    description: 'Rebuild the relations.edn index from all current LegalRelation records, updating cross-references.';
+    description: 'Trigger a rebuild of the relations.edn index entries from the current LegalRelation edges, updating relationCount and lastIndexedAt.';
     displayName: 'Rebuild Relation Index';
     modifiedEntities: {
-      LegalRelation: {
+      IndexEntry: {
         created: true;
         modified: false;
       };

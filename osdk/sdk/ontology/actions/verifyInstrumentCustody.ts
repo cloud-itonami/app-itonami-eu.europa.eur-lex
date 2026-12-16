@@ -17,6 +17,12 @@ export namespace verifyInstrumentCustody {
       nullable: true;
       type: 'timestamp';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     celexNumber: {
       displayName: 'CelexNumber';
       multiplicity: false;
@@ -43,6 +49,12 @@ export namespace verifyInstrumentCustody {
     };
     englishTitle: {
       displayName: 'EnglishTitle';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -71,11 +83,17 @@ export namespace verifyInstrumentCustody {
       nullable: false;
       type: 'string';
     };
-    isCurrentlyInForce: {
-      displayName: 'IsCurrentlyInForce';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,10 +110,12 @@ export namespace verifyInstrumentCustody {
   };
 
   /**
-   * Re-verify the SHA-256 hash and storage tier of a legal instrument's associated files against the source catalog.
+   * Verify that all associated SourceCatalogEntry SHA-256 digests match expected values, confirming custody integrity for the instrument's source files.
    */
   export interface Params {
     readonly adoptionDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly celexNumber: ActionParam.PrimitiveType<'string'>;
 
@@ -105,7 +125,9 @@ export namespace verifyInstrumentCustody {
 
     readonly eli: ActionParam.PrimitiveType<'string'>;
 
-    readonly englishTitle: ActionParam.PrimitiveType<'string'>;
+    readonly englishTitle?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly entryIntoForceDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -115,7 +137,9 @@ export namespace verifyInstrumentCustody {
 
     readonly instrumentType: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCurrentlyInForce?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace verifyInstrumentCustody {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Re-verify the SHA-256 hash and storage tier of a legal instrument's associated files against the source catalog.
+     * Verify that all associated SourceCatalogEntry SHA-256 digests match expected values, confirming custody integrity for the instrument's source files.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyInstrumentCustody.Params,
@@ -140,30 +164,33 @@ export namespace verifyInstrumentCustody {
 }
 
 /**
- * Re-verify the SHA-256 hash and storage tier of a legal instrument's associated files against the source catalog.
+ * Verify that all associated SourceCatalogEntry SHA-256 digests match expected values, confirming custody integrity for the instrument's source files.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"timestamp">} [adoptionDate]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} celexNumber
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} eli
- * @param {ActionParam.PrimitiveType<"string">} englishTitle
+ * @param {ActionParam.PrimitiveType<"string">} [englishTitle]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"timestamp">} [entryIntoForceDate]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} instrumentType
- * @param {ActionParam.PrimitiveType<"boolean">} [isCurrentlyInForce]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface verifyInstrumentCustody extends ActionDefinition<verifyInstrumentCustody.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyInstrumentCustody';
-    description: "Re-verify the SHA-256 hash and storage tier of a legal instrument's associated files against the source catalog.";
+    description: "Verify that all associated SourceCatalogEntry SHA-256 digests match expected values, confirming custody integrity for the instrument's source files.";
     displayName: 'Verify Instrument Custody';
     modifiedEntities: {
       LegalInstrument: {

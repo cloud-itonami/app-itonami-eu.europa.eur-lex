@@ -12,9 +12,11 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   DirectiveFullText,
+  RepositoryAnchor,
   IndexEntry,
   LegalInstrument,
   LegalRelation,
+  SekaiShushuDomain,
   SourceCatalogEntry,
   SparqlQueryBatch,
 } from './ontology/objects.js';

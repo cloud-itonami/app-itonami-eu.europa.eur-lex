@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,75 +34,119 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-eu.europa.eur-lex under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objLegalInstrument = defineObject({
   apiName: "LegalInstrument",
-  displayName: "EU Legal Instrument",
-  pluralDisplayName: "EU Legal Instruments",
-  description: "A single EU legal instrument (directive, regulation, decision, etc.) identified by CELEX number, with metadata about its type, dates, and ELI.",
-  primaryKeyPropertyApiName: "celexNumber",
-  titlePropertyApiName: "celexNumber",
+  displayName: "Legal Instrument",
+  pluralDisplayName: "Legal Instruments",
+  description: "A single EU legal instrument (directive, regulation, decision, etc.) identified by CELEX number, with metadata from EUR-Lex SPARQL extraction.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
+    entityId: str(),
     celexNumber: str(),
     instrumentType: str(),
     eli: str(),
     englishTitle: str(),
     adoptionDate: ts(),
     entryIntoForceDate: ts(),
-    isCurrentlyInForce: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,22 +154,27 @@ export const objLegalInstrument = defineObject({
 
 export const objLegalRelation = defineObject({
   apiName: "LegalRelation",
-  displayName: "Legal Relation Edge",
-  pluralDisplayName: "Legal Relation Edges",
-  description: "A directed structural edge between two legal instruments, extracted from EUR-Lex RDF predicates (amends, repeals, based-on, etc.).",
-  primaryKeyPropertyApiName: "relationId",
-  titlePropertyApiName: "relationId",
+  displayName: "Legal Relation",
+  pluralDisplayName: "Legal Relations",
+  description: "A directed edge between two legal instruments extracted from EUR-Lex RDF predicates (amends, based-on, implements, etc.).",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    relationId: str(),
+    entityId: str(),
     predicate: str(),
-    relationLabel: str(),
+    predicateLabel: str(),
     sourceCelex: str(),
     targetCelex: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    extractionBatchId: str(),
+    extractionTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,21 +184,25 @@ export const objDirectiveFullText = defineObject({
   apiName: "DirectiveFullText",
   displayName: "Directive Full Text",
   pluralDisplayName: "Directive Full Texts",
-  description: "The complete text of a currently-in-force EU Directive, stored as XHTML from Cellar with language and media-type metadata.",
-  primaryKeyPropertyApiName: "celexNumber",
-  titlePropertyApiName: "celexNumber",
+  description: "Full text content of an EU directive retrieved from Cellar, with language and media-type metadata.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
+    entityId: str(),
     celexNumber: str(),
-    textSha256: str(),
-    metaSha256: str(),
     detectedLanguage: str(),
     mediaType: str(),
-    textSizeBytes: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    sha256Digest: str(),
+    cellarUri: str(),
+    retrievedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,20 +212,25 @@ export const objSourceCatalogEntry = defineObject({
   apiName: "SourceCatalogEntry",
   displayName: "Source Catalog Entry",
   pluralDisplayName: "Source Catalog Entrys",
-  description: "A custody record for a single file in the dataset, tracking its SHA-256 hash and storage tier (git-annex B2 vs git main).",
-  primaryKeyPropertyApiName: "filePath",
-  titlePropertyApiName: "filePath",
+  description: "Custody record for a single source file tracked in raw/source-catalog.edn, binding file identity to SHA-256 digest.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
+    entityId: str(),
     filePath: str(),
-    sha256: str(),
-    storageTier: str(),
+    sha256Digest: str(),
     fileSizeBytes: int(),
-    lastVerified: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    catalogedAt: ts(),
+    isGap: bool(),
+    gapDescription: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -179,21 +240,25 @@ export const objSparqlQueryBatch = defineObject({
   apiName: "SparqlQueryBatch",
   displayName: "SPARQL Query Batch",
   pluralDisplayName: "SPARQL Query Batchs",
-  description: "A batch of SPARQL query results from EUR-Lex, indexed by predicate type and batch number.",
-  primaryKeyPropertyApiName: "batchId",
-  titlePropertyApiName: "batchId",
+  description: "A batch of SPARQL queries executed against the EUR-Lex endpoint, producing metadata or relation extractions.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    batchId: str(),
-    predicateFamily: str(),
+    entityId: str(),
+    batchLabel: str(),
+    queryPurpose: str(),
     resultCount: int(),
-    queryTimestamp: ts(),
+    executedAt: ts(),
     endpointUrl: str(),
-    filePath: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isComplete: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -203,23 +268,50 @@ export const objIndexEntry = defineObject({
   apiName: "IndexEntry",
   displayName: "Index Entry",
   pluralDisplayName: "Index Entrys",
-  description: "A navigable index entry in laws.edn or relations.edn for consumer-facing lookup.",
-  primaryKeyPropertyApiName: "entryKey",
-  titlePropertyApiName: "entryKey",
+  description: "A navigable index entry in index/laws.edn or index/relations.edn for consumer-facing lookup.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entryKey: str(),
+    entityId: str(),
     indexFile: str(),
-    entryType: str(),
-    displayLabel: str(),
-    crossRefCelex: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    celexNumber: str(),
+    displayTitle: str(),
+    relationCount: int(),
+    lastIndexedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
+});
+
+export const linkAmendsOrBasedOn = defineLink({
+  apiName: "amendsOrBasedOn",
+  one: {
+    object: objLegalInstrument,
+    metadata: {
+      apiName: "outgoingRelations",
+      displayName: "outgoingRelations",
+      pluralDisplayName: "outgoingRelations",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objLegalRelation,
+    metadata: {
+      apiName: "sourceInstrument",
+      displayName: "sourceInstrument",
+      pluralDisplayName: "sourceInstrument",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkHasFullText = defineLink({
@@ -236,68 +328,141 @@ export const linkHasFullText = defineLink({
   toMany: {
     object: objDirectiveFullText,
     metadata: {
-      apiName: "instrument",
-      displayName: "instrument",
-      pluralDisplayName: "instrument",
+      apiName: "parentInstrument",
+      displayName: "parentInstrument",
+      pluralDisplayName: "parentInstrument",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "celexNumber",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkCatalogsFile = defineLink({
-  apiName: "catalogsFile",
+export const linkCatalogedSourceFile = defineLink({
+  apiName: "catalogedSourceFile",
   one: {
     object: objSourceCatalogEntry,
     metadata: {
-      apiName: "catalogedBatches",
-      displayName: "catalogedBatches",
-      pluralDisplayName: "catalogedBatches",
+      apiName: "catalogedTexts",
+      displayName: "catalogedTexts",
+      pluralDisplayName: "catalogedTexts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objDirectiveFullText,
+    metadata: {
+      apiName: "sourceEntry",
+      displayName: "sourceEntry",
+      pluralDisplayName: "sourceEntry",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkProducedByBatch = defineLink({
+  apiName: "producedByBatch",
+  one: {
+    object: objLegalRelation,
+    metadata: {
+      apiName: "relations",
+      displayName: "relations",
+      pluralDisplayName: "relations",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSparqlQueryBatch,
     metadata: {
-      apiName: "catalogEntry",
-      displayName: "catalogEntry",
-      pluralDisplayName: "catalogEntry",
+      apiName: "producingBatch",
+      displayName: "producingBatch",
+      pluralDisplayName: "producingBatch",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "filePath",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const actionVerifyInstrumentCustody = defineCreateObjectAction({
-  objectType: objLegalInstrument,
-  apiName: "verify-instrument-custody",
-  displayName: "Verify Instrument Custody",
-  description: "Re-verify the SHA-256 hash and storage tier of a legal instrument's associated files against the source catalog.",
-  status: "active",
-  parameterConfiguration: {
-    celexNumber: reqStr(),
-    instrumentType: reqStr(),
-    eli: reqStr(),
-    englishTitle: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkIndexedAs = defineLink({
+  apiName: "indexedAs",
+  one: {
+    object: objLegalInstrument,
+    metadata: {
+      apiName: "indexEntries",
+      displayName: "indexEntries",
+      pluralDisplayName: "indexEntries",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objIndexEntry,
+    metadata: {
+      apiName: "indexedInstrument",
+      displayName: "indexedInstrument",
+      pluralDisplayName: "indexedInstrument",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
 });
 
-export const actionRefreshSparqlBatch = defineCreateObjectAction({
-  objectType: objSparqlQueryBatch,
-  apiName: "refresh-sparql-batch",
-  displayName: "Refresh SPARQL Batch",
-  description: "Re-execute the SPARQL query for a batch against the EUR-Lex endpoint and update result counts and timestamp.",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "euLexLegalGraphToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "euLexLegalGraphGovernedRecords",
+      displayName: "euLexLegalGraphGovernedRecords",
+      pluralDisplayName: "euLexLegalGraphGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objLegalInstrument,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "euLexLegalGraphToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "euLexLegalGraphDomainItems",
+      displayName: "euLexLegalGraphDomainItems",
+      pluralDisplayName: "euLexLegalGraphDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objLegalInstrument,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionFlagKnownGap = defineCreateObjectAction({
+  objectType: objSourceCatalogEntry,
+  apiName: "flag-known-gap",
+  displayName: "Flag Known Gap",
+  description: "Mark a SourceCatalogEntry as a known coverage gap with a description, recording what is missing (e.g. regulation full text).",
   status: "active",
   parameterConfiguration: {
-    batchId: reqStr(),
-    predicateFamily: reqStr(),
-    resultCount: reqInt(),
-    queryTimestamp: reqTs(),
+    entityId: reqStr(),
+    filePath: reqStr(),
+    sha256Digest: reqStr(),
+    fileSizeBytes: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -310,32 +475,13 @@ export const actionPromoteDirectiveText = defineCreateObjectAction({
   objectType: objDirectiveFullText,
   apiName: "promote-directive-text",
   displayName: "Promote Directive Text",
-  description: "Promote a directive full text record from raw storage to the index layer, updating the index entry.",
+  description: "Promote a retrieved DirectiveFullText record to verified status by confirming SHA-256 digest matches the SourceCatalogEntry custody record.",
   status: "active",
   parameterConfiguration: {
+    entityId: reqStr(),
     celexNumber: reqStr(),
-    textSha256: reqStr(),
-    metaSha256: reqStr(),
     detectedLanguage: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionFlagKnownGap = defineCreateObjectAction({
-  objectType: objLegalInstrument,
-  apiName: "flag-known-gap",
-  displayName: "Flag Known Gap",
-  description: "Mark a legal instrument as having a known coverage gap (e.g. missing full text) per the source catalog.",
-  status: "active",
-  parameterConfiguration: {
-    celexNumber: reqStr(),
-    instrumentType: reqStr(),
-    eli: reqStr(),
-    englishTitle: reqStr(),
+    mediaType: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -345,16 +491,54 @@ export const actionFlagKnownGap = defineCreateObjectAction({
 });
 
 export const actionRebuildRelationIndex = defineCreateObjectAction({
-  objectType: objLegalRelation,
+  objectType: objIndexEntry,
   apiName: "rebuild-relation-index",
   displayName: "Rebuild Relation Index",
-  description: "Rebuild the relations.edn index from all current LegalRelation records, updating cross-references.",
+  description: "Trigger a rebuild of the relations.edn index entries from the current LegalRelation edges, updating relationCount and lastIndexedAt.",
   status: "active",
   parameterConfiguration: {
-    relationId: reqStr(),
-    predicate: reqStr(),
-    relationLabel: reqStr(),
-    sourceCelex: reqStr(),
+    entityId: reqStr(),
+    indexFile: reqStr(),
+    celexNumber: reqStr(),
+    displayTitle: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRefreshSparqlBatch = defineCreateObjectAction({
+  objectType: objSparqlQueryBatch,
+  apiName: "refresh-sparql-batch",
+  displayName: "Refresh SPARQL Batch",
+  description: "Re-execute a SPARQL query batch against the EUR-Lex endpoint and update resultCount, executedAt, and isComplete status.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    batchLabel: reqStr(),
+    queryPurpose: reqStr(),
+    resultCount: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionVerifyInstrumentCustody = defineCreateObjectAction({
+  objectType: objLegalInstrument,
+  apiName: "verify-instrument-custody",
+  displayName: "Verify Instrument Custody",
+  description: "Verify that all associated SourceCatalogEntry SHA-256 digests match expected values, confirming custody integrity for the instrument's source files.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    celexNumber: reqStr(),
+    instrumentType: reqStr(),
+    eli: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

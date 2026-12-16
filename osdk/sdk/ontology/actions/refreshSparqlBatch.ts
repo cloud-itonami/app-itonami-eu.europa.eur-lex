@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace refreshSparqlBatch {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    batchId: {
-      displayName: 'BatchId';
+    batchLabel: {
+      displayName: 'BatchLabel';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -35,16 +41,22 @@ export namespace refreshSparqlBatch {
       nullable: true;
       type: 'string';
     };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    filePath: {
-      displayName: 'FilePath';
+    executedAt: {
+      displayName: 'ExecutedAt';
       multiplicity: false;
       nullable: true;
+      type: 'timestamp';
+    };
+    executionMode: {
+      displayName: 'ExecutionMode';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     governanceStatus: {
@@ -53,17 +65,29 @@ export namespace refreshSparqlBatch {
       nullable: false;
       type: 'string';
     };
-    predicateFamily: {
-      displayName: 'PredicateFamily';
+    isComplete: {
+      displayName: 'IsComplete';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    queryPurpose: {
+      displayName: 'QueryPurpose';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    queryTimestamp: {
-      displayName: 'QueryTimestamp';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
     resultCount: {
       displayName: 'ResultCount';
@@ -86,10 +110,12 @@ export namespace refreshSparqlBatch {
   };
 
   /**
-   * Re-execute the SPARQL query for a batch against the EUR-Lex endpoint and update result counts and timestamp.
+   * Re-execute a SPARQL query batch against the EUR-Lex endpoint and update resultCount, executedAt, and isComplete status.
    */
   export interface Params {
-    readonly batchId: ActionParam.PrimitiveType<'string'>;
+    readonly batchLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,15 +123,21 @@ export namespace refreshSparqlBatch {
 
     readonly endpointUrl?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly filePath?: ActionParam.PrimitiveType<'string'> | null;
+    readonly executedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly predicateFamily: ActionParam.PrimitiveType<'string'>;
+    readonly isComplete?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly queryTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly queryPurpose: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly resultCount: ActionParam.PrimitiveType<'integer'>;
 
@@ -117,7 +149,7 @@ export namespace refreshSparqlBatch {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Re-execute the SPARQL query for a batch against the EUR-Lex endpoint and update result counts and timestamp.
+     * Re-execute a SPARQL query batch against the EUR-Lex endpoint and update resultCount, executedAt, and isComplete status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: refreshSparqlBatch.Params,
@@ -132,21 +164,25 @@ export namespace refreshSparqlBatch {
 }
 
 /**
- * Re-execute the SPARQL query for a batch against the EUR-Lex endpoint and update result counts and timestamp.
+ * Re-execute a SPARQL query batch against the EUR-Lex endpoint and update resultCount, executedAt, and isComplete status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} batchId
+ * @param {ActionParam.PrimitiveType<"string">} batchLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} [endpointUrl]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [executedAt]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} [filePath]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} predicateFamily
- * @param {ActionParam.PrimitiveType<"timestamp">} queryTimestamp
+ * @param {ActionParam.PrimitiveType<"boolean">} [isComplete]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} queryPurpose
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} resultCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +190,7 @@ export namespace refreshSparqlBatch {
 export interface refreshSparqlBatch extends ActionDefinition<refreshSparqlBatch.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'refreshSparqlBatch';
-    description: 'Re-execute the SPARQL query for a batch against the EUR-Lex endpoint and update result counts and timestamp.';
+    description: 'Re-execute a SPARQL query batch against the EUR-Lex endpoint and update resultCount, executedAt, and isComplete status.';
     displayName: 'Refresh SPARQL Batch';
     modifiedEntities: {
       SparqlQueryBatch: {
