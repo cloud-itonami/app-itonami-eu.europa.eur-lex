@@ -1,7 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { LegalRelation } from './LegalRelation.js';
 import type { DirectiveFullText } from './DirectiveFullText.js';
+import type { IndexEntry } from './IndexEntry.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,21 +22,28 @@ import type {
 export namespace LegalInstrument {
   export type PropertyKeys =
     | 'adoptionDate'
+    | 'canonicalTargetId'
     | 'celexNumber'
     | 'createdAt'
     | 'egressPermitted'
     | 'eli'
     | 'englishTitle'
+    | 'entityId'
     | 'entryIntoForceDate'
     | 'executionMode'
     | 'governanceStatus'
     | 'instrumentType'
-    | 'isCurrentlyInForce'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly fullTextRecords: DirectiveFullText.ObjectSet;
+    readonly indexEntries: IndexEntry.ObjectSet;
+    readonly outgoingRelations: LegalRelation.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -45,9 +56,15 @@ export namespace LegalInstrument {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CelexNumber'
      */
-    readonly celexNumber: $PropType['string'];
+    readonly celexNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,6 +92,12 @@ export namespace LegalInstrument {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'EntryIntoForceDate'
      */
     readonly entryIntoForceDate: $PropType['timestamp'] | undefined;
@@ -99,9 +122,15 @@ export namespace LegalInstrument {
     /**
      *   property status: active
      *
-     *   display name: 'IsCurrentlyInForce'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCurrentlyInForce: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,17 +164,17 @@ export interface LegalInstrument extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'LegalInstrument';
-  primaryKeyApiName: 'celexNumber';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: LegalInstrument.ObjectSet;
     props: LegalInstrument.Props;
     linksType: LegalInstrument.Links;
     strictProps: LegalInstrument.StrictProps;
-    requiredProps: 'celexNumber';
+    requiredProps: 'entityId';
     apiName: 'LegalInstrument';
-    description: 'A single EU legal instrument (directive, regulation, decision, etc.) identified by CELEX number, with metadata about its type, dates, and ELI.';
-    displayName: 'EU Legal Instrument';
+    description: 'A single EU legal instrument (directive, regulation, decision, etc.) identified by CELEX number, with metadata from EUR-Lex SPARQL extraction.';
+    displayName: 'Legal Instrument';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,16 +182,20 @@ export interface LegalInstrument extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       fullTextRecords: $ObjectMetadata.Link<DirectiveFullText, true>;
+      indexEntries: $ObjectMetadata.Link<IndexEntry, true>;
+      outgoingRelations: $ObjectMetadata.Link<LegalRelation, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'celexNumber';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -174,9 +207,15 @@ export interface LegalInstrument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CelexNumber'
        */
-      celexNumber: $PropertyDef<'string', 'non-nullable', 'single'>;
+      celexNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,6 +243,12 @@ export interface LegalInstrument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EntryIntoForceDate'
        */
       entryIntoForceDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -228,9 +273,15 @@ export interface LegalInstrument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCurrentlyInForce'
+       *   display name: 'OntologyVerificationState'
        */
-      isCurrentlyInForce: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +297,7 @@ export interface LegalInstrument extends $ObjectTypeDefinition {
     };
     rid: 'ri.LegalInstrument';
     status: 'ACTIVE';
-    titleProperty: 'celexNumber';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +307,7 @@ export const LegalInstrument = {
   type: 'object',
   apiName: 'LegalInstrument',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'celexNumber',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.LegalInstrument',

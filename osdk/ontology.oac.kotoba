@@ -6,96 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-eu.europa.eur-lex")
   (:iri-base "https://itonami.cloud/ns/eu-lex-legal-graph#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :eu-lex-legal-graph/LegalInstrument
     (:extends [:kotoba/Resource])
-    (:implements [:eu-lex-legal-graph/DomainGovernedArtifact])
-    (:primary-key :eu-lex-legal-graph/celexNumber)
-    (:required [:eu-lex-legal-graph/celexNumber :eu-lex-legal-graph/instrumentType :eu-lex-legal-graph/eli :eu-lex-legal-graph/englishTitle :eu-lex-legal-graph/adoptionDate :eu-lex-legal-graph/entryIntoForceDate :eu-lex-legal-graph/isCurrentlyInForce])
-    (:invariant "Every LegalInstrument must have a unique celexNumber and a non-null instrumentType; isCurrentlyInForce must be explicitly set.")
-    (:meaning "governance"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :eu-lex-legal-graph/entityId)
+    (:required [:eu-lex-legal-graph/entityId :eu-lex-legal-graph/celexNumber :eu-lex-legal-graph/instrumentType :eu-lex-legal-graph/eli :eu-lex-legal-graph/englishTitle :eu-lex-legal-graph/adoptionDate :eu-lex-legal-graph/entryIntoForceDate])
+    (:invariant "A LegalInstrument must have a non-empty celexNumber and a valid instrumentType; isInForce must be consistent with entryIntoForceDate being n")
+    (:meaning "governing-entity"))
 
   (class :eu-lex-legal-graph/LegalRelation
     (:extends [:kotoba/Resource])
-    (:implements [:eu-lex-legal-graph/DomainGovernedArtifact])
-    (:primary-key :eu-lex-legal-graph/relationId)
-    (:required [:eu-lex-legal-graph/relationId :eu-lex-legal-graph/predicate :eu-lex-legal-graph/relationLabel :eu-lex-legal-graph/sourceCelex :eu-lex-legal-graph/targetCelex])
-    (:invariant "A LegalRelation must reference exactly two distinct sourceCelex and targetCelex values, both of which must resolve to existing LegalInstrume")
-    (:meaning "integrity"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :eu-lex-legal-graph/entityId)
+    (:required [:eu-lex-legal-graph/entityId :eu-lex-legal-graph/predicate :eu-lex-legal-graph/predicateLabel :eu-lex-legal-graph/sourceCelex :eu-lex-legal-graph/targetCelex :eu-lex-legal-graph/extractionBatchId :eu-lex-legal-graph/extractionTimestamp])
+    (:invariant "A LegalRelation must reference exactly two distinct CELEX numbers (sourceCelex != targetCelex) and must have a non-empty predicate.")
+    (:meaning "edge-binding"))
 
   (class :eu-lex-legal-graph/DirectiveFullText
     (:extends [:kotoba/Resource])
-    (:implements [:eu-lex-legal-graph/DomainGovernedArtifact])
-    (:primary-key :eu-lex-legal-graph/celexNumber)
-    (:required [:eu-lex-legal-graph/celexNumber :eu-lex-legal-graph/textSha256 :eu-lex-legal-graph/metaSha256 :eu-lex-legal-graph/detectedLanguage :eu-lex-legal-graph/mediaType :eu-lex-legal-graph/textSizeBytes])
-    (:invariant "A DirectiveFullText record must have both textSha256 and metaSha256 populated, and these must match the corresponding SourceCatalogEntry rec")
-    (:meaning "custody"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :eu-lex-legal-graph/entityId)
+    (:required [:eu-lex-legal-graph/entityId :eu-lex-legal-graph/celexNumber :eu-lex-legal-graph/detectedLanguage :eu-lex-legal-graph/mediaType :eu-lex-legal-graph/sha256Digest :eu-lex-legal-graph/cellarUri :eu-lex-legal-graph/retrievedAt])
+    (:invariant "A DirectiveFullText must have a non-empty sha256Digest and detectedLanguage; the digest must match the corresponding SourceCatalogEntry for")
+    (:meaning "content-custody"))
 
   (class :eu-lex-legal-graph/SourceCatalogEntry
     (:extends [:kotoba/Resource])
-    (:implements [:eu-lex-legal-graph/DomainGovernedArtifact])
-    (:primary-key :eu-lex-legal-graph/filePath)
-    (:required [:eu-lex-legal-graph/filePath :eu-lex-legal-graph/sha256 :eu-lex-legal-graph/storageTier :eu-lex-legal-graph/fileSizeBytes :eu-lex-legal-graph/lastVerified])
-    (:invariant "A SparqlQueryBatch must have a queryTimestamp within the last 90 days or be flagged as stale for refresh.")
-    (:meaning "freshness"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :eu-lex-legal-graph/entityId)
+    (:required [:eu-lex-legal-graph/entityId :eu-lex-legal-graph/filePath :eu-lex-legal-graph/sha256Digest :eu-lex-legal-graph/fileSizeBytes :eu-lex-legal-graph/catalogedAt :eu-lex-legal-graph/isGap :eu-lex-legal-graph/gapDescription])
+    (:invariant "A SourceCatalogEntry must have a non-empty filePath and sha256Digest; if isGap is true then gapDescription must be non-empty.")
+    (:meaning "provenance-anchor"))
 
   (class :eu-lex-legal-graph/SparqlQueryBatch
     (:extends [:kotoba/Resource])
-    (:implements [:eu-lex-legal-graph/DomainGovernedArtifact])
-    (:primary-key :eu-lex-legal-graph/batchId)
-    (:required [:eu-lex-legal-graph/batchId :eu-lex-legal-graph/predicateFamily :eu-lex-legal-graph/resultCount :eu-lex-legal-graph/queryTimestamp :eu-lex-legal-graph/endpointUrl :eu-lex-legal-graph/filePath])
-    (:invariant "Every IndexEntry with a crossRefCelex must resolve to an existing LegalInstrument; orphaned cross-references must be flagged.")
-    (:meaning "consistency"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :eu-lex-legal-graph/entityId)
+    (:required [:eu-lex-legal-graph/entityId :eu-lex-legal-graph/batchLabel :eu-lex-legal-graph/queryPurpose :eu-lex-legal-graph/resultCount :eu-lex-legal-graph/executedAt :eu-lex-legal-graph/endpointUrl :eu-lex-legal-graph/isComplete])
+    (:invariant "A SparqlQueryBatch must have a non-empty batchLabel and queryPurpose; resultCount must be >= 0 and executedAt must be non-null.")
+    (:meaning "extraction-record"))
 
   (class :eu-lex-legal-graph/IndexEntry
     (:extends [:kotoba/Resource])
-    (:implements [:eu-lex-legal-graph/DomainGovernedArtifact])
-    (:primary-key :eu-lex-legal-graph/entryKey)
-    (:required [:eu-lex-legal-graph/entryKey :eu-lex-legal-graph/indexFile :eu-lex-legal-graph/entryType :eu-lex-legal-graph/displayLabel :eu-lex-legal-graph/crossRefCelex])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :eu-lex-legal-graph/entityId)
+    (:required [:eu-lex-legal-graph/entityId :eu-lex-legal-graph/indexFile :eu-lex-legal-graph/celexNumber :eu-lex-legal-graph/displayTitle :eu-lex-legal-graph/relationCount :eu-lex-legal-graph/lastIndexedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A navigable index entry in laws.edn or relations.edn for consumer-facing lookup."))
+    (:meaning "A navigable index entry in index/laws.edn or index/relations.edn for consumer-facing lookup."))
+
+  (relation :eu-lex-legal-graph/amendsOrBasedOn
+    (:from :eu-lex-legal-graph/LegalInstrument)
+    (:to :eu-lex-legal-graph/LegalRelation)
+    (:foreign-key :eu-lex-legal-graph/entityId))
 
   (relation :eu-lex-legal-graph/hasFullText
     (:from :eu-lex-legal-graph/LegalInstrument)
     (:to :eu-lex-legal-graph/DirectiveFullText)
-    (:foreign-key :eu-lex-legal-graph/celexNumber))
+    (:foreign-key :eu-lex-legal-graph/entityId))
 
-  (relation :eu-lex-legal-graph/catalogsFile
+  (relation :eu-lex-legal-graph/catalogedSourceFile
     (:from :eu-lex-legal-graph/SourceCatalogEntry)
+    (:to :eu-lex-legal-graph/DirectiveFullText)
+    (:foreign-key :eu-lex-legal-graph/entityId))
+
+  (relation :eu-lex-legal-graph/producedByBatch
+    (:from :eu-lex-legal-graph/LegalRelation)
     (:to :eu-lex-legal-graph/SparqlQueryBatch)
-    (:foreign-key :eu-lex-legal-graph/filePath))
+    (:foreign-key :eu-lex-legal-graph/entityId))
 
-  (action :eu-lex-legal-graph/verify-instrument-custody
-    (:target :eu-lex-legal-graph/LegalInstrument)
+  (relation :eu-lex-legal-graph/indexedAs
+    (:from :eu-lex-legal-graph/LegalInstrument)
+    (:to :eu-lex-legal-graph/IndexEntry)
+    (:foreign-key :eu-lex-legal-graph/entityId))
+
+  (cross-relation :eu-lex-legal-graph/euLexLegalGraphToRepositoryAnchor
+    (:from :eu-lex-legal-graph/LegalInstrument)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :eu-lex-legal-graph/repositoryAnchorId))
+
+  (cross-relation :eu-lex-legal-graph/euLexLegalGraphToCanonicalParent
+    (:from :eu-lex-legal-graph/LegalInstrument)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :eu-lex-legal-graph/canonicalTargetId))
+
+  (action :eu-lex-legal-graph/flag-known-gap
+    (:target :eu-lex-legal-graph/SourceCatalogEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Re-verify the SHA-256 hash and storage tier of a legal instrument's associated files against the source catalog."))
-
-  (action :eu-lex-legal-graph/refresh-sparql-batch
-    (:target :eu-lex-legal-graph/SparqlQueryBatch)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Re-execute the SPARQL query for a batch against the EUR-Lex endpoint and update result counts and timestamp."))
+    (:meaning "Mark a SourceCatalogEntry as a known coverage gap with a description, recording what is missing (e.g. regulation full text)."))
 
   (action :eu-lex-legal-graph/promote-directive-text
     (:target :eu-lex-legal-graph/DirectiveFullText)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Promote a directive full text record from raw storage to the index layer, updating the index entry."))
+    (:meaning "Promote a retrieved DirectiveFullText record to verified status by confirming SHA-256 digest matches the SourceCatalogEntry custody record."))
 
-  (action :eu-lex-legal-graph/flag-known-gap
+  (action :eu-lex-legal-graph/rebuild-relation-index
+    (:target :eu-lex-legal-graph/IndexEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger a rebuild of the relations.edn index entries from the current LegalRelation edges, updating relationCount and lastIndexedAt."))
+
+  (action :eu-lex-legal-graph/refresh-sparql-batch
+    (:target :eu-lex-legal-graph/SparqlQueryBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-execute a SPARQL query batch against the EUR-Lex endpoint and update resultCount, executedAt, and isComplete status."))
+
+  (action :eu-lex-legal-graph/verify-instrument-custody
     (:target :eu-lex-legal-graph/LegalInstrument)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a legal instrument as having a known coverage gap (e.g. missing full text) per the source catalog."))
-
-  (action :eu-lex-legal-graph/rebuild-relation-index
-    (:target :eu-lex-legal-graph/LegalRelation)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Rebuild the relations.edn index from all current LegalRelation records, updating cross-references."))
+    (:meaning "Verify that all associated SourceCatalogEntry SHA-256 digests match expected values, confirming custody integrity for the instrument's source files."))
 
 )

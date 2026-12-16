@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.eulexlegalgraph" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiEuEuropaEurLex" as const;
 export const ONTOLOGY_DISPLAY_NAME = "EU Legal Dependency Graph" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for preserving and querying the full dependency graph of EU legislation and the full text of currently-in-force Directives, sourced from EUR-Lex via SPARQL." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for preserving EU legislation metadata, dependency edges, and full-text directives from EUR-Lex/Cellar with custody tracking and SPARQL batch provenance." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "euLexLegalGraphToRepositoryAnchor",
+    "fromObject": "LegalInstrument",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "euLexLegalGraphToCanonicalParent",
+    "fromObject": "LegalInstrument",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 1 as const;
 export const SDK_PACKAGE_NAME = "@itonami/eu-lex-legal-graph-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -17,33 +39,33 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "LegalInstrument": "celexNumber",
-  "LegalRelation": "relationId",
-  "DirectiveFullText": "celexNumber",
-  "SourceCatalogEntry": "filePath",
-  "SparqlQueryBatch": "batchId",
-  "IndexEntry": "entryKey"
+  "LegalInstrument": "entityId",
+  "LegalRelation": "entityId",
+  "DirectiveFullText": "entityId",
+  "SourceCatalogEntry": "entityId",
+  "SparqlQueryBatch": "entityId",
+  "IndexEntry": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
-  "verify-instrument-custody": {
-    "objectType": "LegalInstrument",
-    "primaryKey": "celexNumber"
-  },
-  "refresh-sparql-batch": {
-    "objectType": "SparqlQueryBatch",
-    "primaryKey": "batchId"
+  "flag-known-gap": {
+    "objectType": "SourceCatalogEntry",
+    "primaryKey": "entityId"
   },
   "promote-directive-text": {
     "objectType": "DirectiveFullText",
-    "primaryKey": "celexNumber"
-  },
-  "flag-known-gap": {
-    "objectType": "LegalInstrument",
-    "primaryKey": "celexNumber"
+    "primaryKey": "entityId"
   },
   "rebuild-relation-index": {
-    "objectType": "LegalRelation",
-    "primaryKey": "relationId"
+    "objectType": "IndexEntry",
+    "primaryKey": "entityId"
+  },
+  "refresh-sparql-batch": {
+    "objectType": "SparqlQueryBatch",
+    "primaryKey": "entityId"
+  },
+  "verify-instrument-custody": {
+    "objectType": "LegalInstrument",
+    "primaryKey": "entityId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

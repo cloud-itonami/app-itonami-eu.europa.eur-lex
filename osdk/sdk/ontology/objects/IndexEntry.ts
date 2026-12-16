@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { LegalInstrument } from './LegalInstrument.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,21 +17,39 @@ import type {
 
 export namespace IndexEntry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'celexNumber'
     | 'createdAt'
-    | 'crossRefCelex'
-    | 'displayLabel'
+    | 'displayTitle'
     | 'egressPermitted'
-    | 'entryKey'
-    | 'entryType'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'indexFile'
+    | 'lastIndexedAt'
+    | 'ontologyVerificationState'
+    | 'relationCount'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
-  export type Links = {};
+  export interface Links {
+    readonly indexedInstrument: $SingleLinkAccessor<LegalInstrument>;
+  }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CelexNumber'
+     */
+    readonly celexNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -40,15 +59,9 @@ export namespace IndexEntry {
     /**
      *   property status: active
      *
-     *   display name: 'CrossRefCelex'
+     *   display name: 'DisplayTitle'
      */
-    readonly crossRefCelex: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DisplayLabel'
-     */
-    readonly displayLabel: $PropType['string'] | undefined;
+    readonly displayTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +71,9 @@ export namespace IndexEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EntryKey'
+     *   display name: 'EntityId'
      */
-    readonly entryKey: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntryType'
-     */
-    readonly entryType: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -85,6 +92,30 @@ export namespace IndexEntry {
      *   display name: 'IndexFile'
      */
     readonly indexFile: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastIndexedAt'
+     */
+    readonly lastIndexedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RelationCount'
+     */
+    readonly relationCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,16 +149,16 @@ export interface IndexEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'IndexEntry';
-  primaryKeyApiName: 'entryKey';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: IndexEntry.ObjectSet;
     props: IndexEntry.Props;
     linksType: IndexEntry.Links;
     strictProps: IndexEntry.StrictProps;
-    requiredProps: 'entryKey';
+    requiredProps: 'entityId';
     apiName: 'IndexEntry';
-    description: 'A navigable index entry in laws.edn or relations.edn for consumer-facing lookup.';
+    description: 'A navigable index entry in index/laws.edn or index/relations.edn for consumer-facing lookup.';
     displayName: 'Index Entry';
     icon: {
       type: 'blueprint';
@@ -136,16 +167,30 @@ export interface IndexEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {};
+    links: {
+      indexedInstrument: $ObjectMetadata.Link<LegalInstrument, false>;
+    };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entryKey';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CelexNumber'
+       */
+      celexNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -155,15 +200,9 @@ export interface IndexEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CrossRefCelex'
+       *   display name: 'DisplayTitle'
        */
-      crossRefCelex: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DisplayLabel'
-       */
-      displayLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      displayTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +212,9 @@ export interface IndexEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntryKey'
+       *   display name: 'EntityId'
        */
-      entryKey: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntryType'
-       */
-      entryType: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,6 +236,30 @@ export interface IndexEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'LastIndexedAt'
+       */
+      lastIndexedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RelationCount'
+       */
+      relationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -215,7 +272,7 @@ export interface IndexEntry extends $ObjectTypeDefinition {
     };
     rid: 'ri.IndexEntry';
     status: 'ACTIVE';
-    titleProperty: 'entryKey';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -225,7 +282,7 @@ export const IndexEntry = {
   type: 'object',
   apiName: 'IndexEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entryKey',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.IndexEntry',

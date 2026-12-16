@@ -1,6 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { LegalInstrument } from './LegalInstrument.js';
+import type { SparqlQueryBatch } from './SparqlQueryBatch.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,21 +18,35 @@ import type {
 
 export namespace LegalRelation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
+    | 'extractionBatchId'
+    | 'extractionTimestamp'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'predicate'
-    | 'relationId'
-    | 'relationLabel'
+    | 'predicateLabel'
+    | 'repositoryAnchorId'
     | 'sourceCelex'
     | 'targetCelex'
     | 'updatedAt'
     | 'validationDigest';
 
-  export type Links = {};
+  export interface Links {
+    readonly relations: SparqlQueryBatch.ObjectSet;
+    readonly sourceInstrument: $SingleLinkAccessor<LegalInstrument>;
+  }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,9 +62,27 @@ export namespace LegalRelation {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExtractionBatchId'
+     */
+    readonly extractionBatchId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExtractionTimestamp'
+     */
+    readonly extractionTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -58,21 +92,27 @@ export namespace LegalRelation {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Predicate'
      */
     readonly predicate: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RelationId'
+     *   display name: 'PredicateLabel'
      */
-    readonly relationId: $PropType['string'];
+    readonly predicateLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RelationLabel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly relationLabel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,17 +158,17 @@ export interface LegalRelation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'LegalRelation';
-  primaryKeyApiName: 'relationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: LegalRelation.ObjectSet;
     props: LegalRelation.Props;
     linksType: LegalRelation.Links;
     strictProps: LegalRelation.StrictProps;
-    requiredProps: 'relationId';
+    requiredProps: 'entityId';
     apiName: 'LegalRelation';
-    description: 'A directed structural edge between two legal instruments, extracted from EUR-Lex RDF predicates (amends, repeals, based-on, etc.).';
-    displayName: 'Legal Relation Edge';
+    description: 'A directed edge between two legal instruments extracted from EUR-Lex RDF predicates (amends, based-on, implements, etc.).';
+    displayName: 'Legal Relation';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -136,16 +176,25 @@ export interface LegalRelation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {};
+    links: {
+      relations: $ObjectMetadata.Link<SparqlQueryBatch, true>;
+      sourceInstrument: $ObjectMetadata.Link<LegalInstrument, false>;
+    };
     pluralDisplayName: '';
-    primaryKeyApiName: 'relationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -161,9 +210,27 @@ export interface LegalRelation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExtractionBatchId'
+       */
+      extractionBatchId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExtractionTimestamp'
+       */
+      extractionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,21 +240,27 @@ export interface LegalRelation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Predicate'
        */
       predicate: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RelationId'
+       *   display name: 'PredicateLabel'
        */
-      relationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      predicateLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RelationLabel'
+       *   display name: 'RepositoryAnchorId'
        */
-      relationLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,7 +288,7 @@ export interface LegalRelation extends $ObjectTypeDefinition {
     };
     rid: 'ri.LegalRelation';
     status: 'ACTIVE';
-    titleProperty: 'relationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -225,7 +298,7 @@ export const LegalRelation = {
   type: 'object',
   apiName: 'LegalRelation',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'relationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.LegalRelation',
